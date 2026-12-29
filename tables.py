@@ -1,9 +1,7 @@
 """All tables of the README and of results/TABLES.md, from the stored runs.
 
     python tables.py                       # results/raw -> results/TABLES.md
-    python tables.py results/new           # your own runs (complete robots only), printed
-
-Intervals: 95 %, cases and trainings drawn again 4000 times. "clear" = the interval of the difference pain - gentle does not contain 0."""
+    python tables.py results/new           # your own runs (complete robots only), printed"""
 import json
 import sys
 from pathlib import Path
@@ -34,7 +32,7 @@ def pains(R):
 
 
 def tables(folder):
-    out, main, rng = [], [], np.random.default_rng(0)
+    out, main = [], []
     for robot, (name, method) in ROBOTS.items():
         R = load(folder, robot)
         P = pains(R)
@@ -44,26 +42,18 @@ def tables(folder):
                 out.append(f"\n## {name}: not complete, {len(R)} runs\n")
             continue
         out.append(f"\n## {name}, {method}\n\n{len(R)} runs, " + ("a posture search with a price for pain, no training" if robot == "kuka_iiwa14" else f"{len(P)} trainings with pain, 1 each for normal and gentle") + "\n")
-        c, t = rng.integers(24, size=(4000, 24)), rng.integers(len(P), size=(4000, len(P)))
         for title, f in METRICS:
             f = (lambda x, f=f: f(x) if x["time"] >= 10 else np.nan) if title.startswith("Tracking") and robot not in ("franka", "kuka_iiwa14") else f
             a, b, p = values(R, ["normal"], f), values(R, ["gentle"], f), values(R, P, f)
             n = 0 if "Time" in title else 1 if "Distance" in title else 2
             unit, k1 = (", mm from the place", 1000) if title.startswith("Tracking") and robot in ("franka", "kuka_iiwa14") else (", m/s", 1) if title.startswith("Tracking") else ("", 1)
             n = 1 if k1 == 1000 else 3 if unit else n
-            out.append(f"\n**{title}{unit}**\n\n| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |\n|---|---|---|---|---|---|")
+            out.append(f"\n**{title}{unit}**\n\n| Failure model | Normal policy | Always gentle | Pain policy |\n|---|---|---|---|")
             for j, k in enumerate(NAMES):
-                with np.errstate(all="ignore"):
-                    d = np.array([np.nanmean(p[j][t[q]][:, c[q]]) - np.nanmean(b[j, 0, c[q]]) for q in range(4000)]) * k1
-                    lo, hi = np.nanpercentile(d, [2.5, 97.5]) if np.isfinite(d).any() else (np.nan, np.nan)
-                    m = [np.nanmean(x[j]) * k1 if np.isfinite(x[j]).any() else np.nan for x in (a, b, p)]
-                out.append(f"| {NAMES[k]} | " + " | ".join("-" if x != x else f"{x:.{n}f}" for x in m) + (f" | {m[2] - m[1]:+.{n}f} ({lo:+.{n}f} to {hi:+.{n}f}) | {'clear' if lo > 0 or hi < 0 else ''} |" if lo == lo else " | - | |"))
+                m = [np.nanmean(x[j]) * k1 if np.isfinite(x[j]).any() else np.nan for x in (a, b, p)]
+                out.append(f"| {NAMES[k]} | " + " | ".join("-" if x != x else f"{x:.{n}f}" for x in m) + " |")
             m = [np.nanmean([np.nanmean(x[j]) for j in range(8) if np.isfinite(x[j]).any()]) * k1 for x in (a, b, p)]
-            more = ""
-            if title.startswith(("Distance", "Mission", "Time")):
-                r = np.array([p[:, t[q]][:, :, c[q]].mean() / b[:, :, c[q]].mean() for q in range(4000)])
-                more = f"{p.mean() / b.mean():.2f} times as far as gentle ({np.percentile(r, 2.5):.2f} to {np.percentile(r, 97.5):.2f})" if title.startswith("Distance") else f"pain / gentle {p.mean() / b.mean():.2f} ({np.percentile(r, 2.5):.2f} to {np.percentile(r, 97.5):.2f})"
-            out.append(f"| **Mean** | " + " | ".join(f"**{x:.{n}f}**" for x in m) + f" | {more} | |")
+            out.append(f"| **Mean** | " + " | ".join(f"**{x:.{n}f}**" for x in m) + " |")
             if title.startswith("Distance"):
                 n = 1 if m[2] < 20 else 0
                 main.append(f"| {name} | {method} | {m[0]:.{n}f} | {m[1]:.{n}f} | **{m[2]:.{n}f}** |")
