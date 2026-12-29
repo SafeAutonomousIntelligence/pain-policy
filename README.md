@@ -2,9 +2,9 @@
 
 **A pain policy is any controller that gets a pain signal for every joint and changes how it moves to protect the joint that hurts, while it goes on with its task.**
 
-![Six robots, six failures](docs/six_robots.gif)
+[![Joint by joint](docs/joint_by_joint.gif)](docs/videos/joint_by_joint.mp4)
 
-*Simulation. One joint of each robot fails in a different way (red). The robot takes load off this joint and goes on.*
+*Simulation. We hurt one joint after the other (red). The same policy takes load off the joint that hurts and walks on. The mark on each bar is the usual load. Click for the whole film with all six robots.*
 
 Robots fail in many ways: motors overheat, gears wear, cracks grow. A controller made for one of these failures does not know the others. Here every failure model speaks the same language, two numbers per joint, and one policy per robot listens.
 
@@ -47,7 +47,7 @@ Open http://localhost:8771, choose a robot and hurt a joint. No GPU needed.
 | | |
 |---|---|
 | [![Dull and sharp pain](docs/videos/dull_and_sharp_pain.jpg)](docs/videos/dull_and_sharp_pain.mp4) <br> Dull and sharp pain | [![Pain tolerance](docs/videos/pain_tolerance.jpg)](docs/videos/pain_tolerance.mp4) <br> Pain tolerance |
-| [![One interface](docs/videos/one_interface.jpg)](docs/videos/one_interface.mp4) <br> One interface, different failures | [![Joint by joint](docs/videos/joint_by_joint.jpg)](docs/videos/joint_by_joint.mp4) <br> Joint by joint |
+| [![One interface](docs/videos/one_interface.jpg)](docs/videos/one_interface.mp4) <br> One interface, different failures | [![Six robots](docs/videos/six_robots.jpg)](docs/videos/six_robots.mp4) <br> Six robots, six failures |
 
 ## Add your own failure model
 
