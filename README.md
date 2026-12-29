@@ -10,11 +10,12 @@ Robots fail in many ways: motors overheat, gears wear, cracks grow. A controller
 
 ![Failure model, pain, policy](docs/overview.png)
 
-| | Range | Meaning |
+| | Message | When |
 |---|---|---|
-| **Dull pain** | 0 to 1 | How much of the joint's reserve is gone. It is there even at rest: spare this joint. |
-| **Sharp pain** | 0 to 1 | Rises when the movement of this moment loads the joint too much for what it can still bear. |
-| **Pain tolerance** | 0 to 1 | Set from outside. 0: the joint is spared. 1: the task counts more. |
+| **Dull pain** | *This joint is weak, protect it.* | As long as the joint is damaged, worn or tired, even when the robot stands still. |
+| **Sharp pain** | *This movement harms the joint, stop it.* | At once when the load is too high for the joint. It goes away when the load drops. |
+
+Both are numbers from 0 to 1 for every joint. **Pain tolerance**, also from 0 to 1, is set from outside: at 0 the robot protects its joints, at 1 it puts the task first.
 
 ## Results
 

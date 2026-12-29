@@ -2,12 +2,12 @@
 
 A failure model knows two things about every joint:
 
-    dull   0 to 1    share of the joint's reserve that is gone (0 = healthy). It is there even when the joint rests: "spare this joint".
+    dull   0 to 1    share of the joint's reserve that is gone (0 = healthy). Message: "This joint is weak, protect it." It lasts, even at rest.
     load   0 and up  how hard the joint works now, 1 = the highest load a healthy joint should see
 
 From these two numbers comes the second pain:
 
-    sharp  0 to 1    only while the joint is loaded, stronger if the joint is already weak: "not like this"
+    sharp  0 to 1    message: "This movement harms the joint, stop it." It comes with the load, sooner if the joint is weak, and goes with it.
 
 The policy gets  signal(dull, sharp, tolerance): two numbers per joint, nothing else about the failure."""
 import numpy as np
