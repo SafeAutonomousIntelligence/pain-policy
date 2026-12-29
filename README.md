@@ -37,7 +37,7 @@ Every failure model, mission success, time to failure and tracking error: [resul
 ## Try it
 
 ```bash
-git clone https://github.com/fr0zd/pain-policy && cd pain-policy
+git clone https://github.com/SafeAutonomousIntelligence/pain-policy && cd pain-policy
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python demo/demo.py
@@ -120,7 +120,7 @@ You are free to use, change and share this work. If it helps you, please cite it
   title   = {Pain Policy: a common interface between failure models and robot policies},
   year    = {2026},
   version = {1.0.0},
-  url     = {https://github.com/fr0zd/pain-policy}
+  url     = {https://github.com/SafeAutonomousIntelligence/pain-policy}
 }
 ```
 
