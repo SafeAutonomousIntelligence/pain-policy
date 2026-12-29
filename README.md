@@ -45,10 +45,16 @@ python demo/demo.py
 
 Open http://localhost:8771, choose a robot and hurt a joint. No GPU needed.
 
+## Films
+
+Simulation. The failures run much faster than in reality. Click a picture to watch.
+
 | | |
 |---|---|
-| [![Dull and sharp pain](docs/videos/dull_and_sharp_pain.jpg)](docs/videos/dull_and_sharp_pain.mp4) <br> Dull and sharp pain | [![Pain tolerance](docs/videos/pain_tolerance.jpg)](docs/videos/pain_tolerance.mp4) <br> Pain tolerance |
-| [![One interface](docs/videos/one_interface.jpg)](docs/videos/one_interface.mp4) <br> One interface, different failures | [![Six robots](docs/videos/six_robots.jpg)](docs/videos/six_robots.mp4) <br> Six robots, six failures |
+| <a href="docs/videos/dull_and_sharp_pain.mp4"><img src="docs/videos/dull_and_sharp_pain.jpg" width="400" alt="Dull and sharp pain"></a> | **Dull and sharp pain** <br> The cooling of the left knee and ankle fails. The motors get hot, dull pain grows, and the G1 shifts its weight to the right leg. This leg gets tired, so dull pain spreads to it. Then the overloaded gear of the right knee cracks: sharp pain, and the robot takes load off this knee too. Three failure models run at the same time. |
+| <a href="docs/videos/pain_tolerance.mp4"><img src="docs/videos/pain_tolerance.jpg" width="400" alt="Pain tolerance"></a> | **Pain tolerance** <br> The Go1 has an injured rear leg and front knee. In a critical situation its pain tolerance is raised: it walks faster and puts more weight on the injured leg. Then three G1 with the same injury: with low tolerance the robot limps and gets 15 m far, with high tolerance it is faster, but the leg breaks after 8 m. |
+| <a href="docs/videos/one_interface.mp4"><img src="docs/videos/one_interface.jpg" width="400" alt="One interface, different failures"></a> | **One interface, different failures** <br> The knee of the Go1 fails in four ways: it overheats, wears, withstands less shock, or is suddenly weak. The policy is always the same, it only gets dull and sharp pain. The H2 and the Franka use the same interface. |
+| <a href="docs/videos/six_robots.mp4"><img src="docs/videos/six_robots.jpg" width="400" alt="Six robots, six failures"></a> | **Six robots, six failures** <br> All robots start healthy. After three seconds one joint of each robot fails, every time in a different way. All six take load off this joint and go on with their task. |
 
 ## Add your own failure model
 
