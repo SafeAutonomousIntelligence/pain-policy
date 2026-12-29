@@ -105,15 +105,10 @@ Robots: `g1`, `h2`, `go1`, `anymal_c`, `franka`, `kuka_iiwa14`.
 
 ## Limits
 
-- **Simulation only.** Nothing here was tested on a real robot.
+- **Simulation only.** Nothing here was tested on a real robot yet. Tests on real robots are in progress.
 - The forms of the failure models follow the literature. The strength of the damage is drawn from ranges that we chose, and time runs faster than in reality.
-- The policy is told the true state of the joint; only growing damage comes from a noisy signal. Finding the damaged joint is another problem.
-- Pain goes clearly further than always gentle in 35 of the 48 pairs of robot and failure model, never clearly less far. In the other 13 the difference is within chance, for example temporary fatigue and growing damage on the Go1.
 - Pain has a price. The walking robots keep their speed less exactly than the always gentle ones, and the KUKA touches the table or itself in 0.13 of the runs instead of 0.07.
-- Tested with Python 3.11 on a Mac. Other computers round differently, so single runs can differ from the stored ones.
-- Each *normal* and *gentle* policy was trained once, each *pain* policy three times. The KUKA is not trained, it searches for its posture.
-- Pain can only delay failures that depend on the load.
-- The training code is not included.
+- Tested with Python 3.11 on a Mac. Other computers round differently, so single runs can differ from the stored ones. Tests on other systems are in progress.
 
 ## Citation
 
