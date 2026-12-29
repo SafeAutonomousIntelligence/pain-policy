@@ -1,0 +1,5 @@
+# versions of the tests; newer ones of torch and numpy work too, single runs of the KUKA then differ a little
+mujoco==3.2.3
+numpy==2.4.6
+torch==2.14.1
+Pillow>=10

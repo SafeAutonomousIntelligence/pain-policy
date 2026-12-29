@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Robots that feel pain</title>
+<style>
+:root { color-scheme: dark; --canvas: #2E3440; --panel: #3B4252; --line: #4C566A; --ink: #ECEFF4; --ink2: #D8DEE9; --blue: #81A1C1; --sharp: #D0707B; --dull: #D08770 }
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100vh; padding: 16px; font: 15px/1.4 Arial, sans-serif; color: var(--ink); background: var(--canvas); display: grid; grid-template-columns: minmax(0, 1fr) minmax(380px, 480px); gap: 16px; align-content: start }
+@media (max-width: 900px) { body { grid-template-columns: minmax(0, 1fr) } }
+header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center }
+h1 { font-size: 20px; margin: 0 } h2 { font-size: 16px; margin: 0 } p { margin: 0; color: var(--ink2); font-size: 13.5px }
+button, select { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer }
+button:hover { background: var(--line) } :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
+label.pick:has(:disabled) { opacity: .4 } label.pick { display: flex; gap: 8px; align-items: center }
+#stage { position: relative; align-self: start } canvas { width: 100%; display: block; aspect-ratio: 4 / 3; max-height: calc(100vh - 270px); object-fit: contain; border-radius: 10px; background: #242933; cursor: grab; touch-action: none }
+#note { position: absolute; left: 14px; top: 14px; padding: 8px 14px; border-radius: 8px; background: #A3434E }
+#hint { position: absolute; left: 14px; bottom: 12px; color: var(--ink2); font-size: 13px; pointer-events: none }
+#left, #side { display: grid; gap: 12px; align-content: start }
+.panel { background: var(--panel); border-radius: 10px; padding: 14px 16px } .panel button { background: var(--canvas) }
+.row { display: flex; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 8px } .row div { display: flex; gap: 8px }
+#joints { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; margin-top: 10px }
+.joint { display: grid; grid-template-columns: auto 1fr 30px; gap: 0 8px; align-items: center; font-size: 12.5px; color: var(--ink2) } .joint b.name { grid-column: 1 / -1; font-size: 15px; font-weight: normal; color: var(--ink) }
+.joint input[type=range] { grid-column: auto; height: 20px } .joint output { text-align: right } .head { color: var(--ink2); font-weight: bold }
+[hidden] { display: none !important } .one { display: grid; grid-template-columns: 1fr auto; column-gap: 8px } output { font-variant-numeric: tabular-nums; color: var(--ink2) }
+input[type=range] { grid-column: 1 / -1; width: 100%; height: 22px; margin: 0; accent-color: var(--blue) }
+.bar { display: flex; height: 8px; border-radius: 4px; background: var(--canvas); overflow: hidden }
+.bar i { background: var(--dull) } .bar b { background: var(--sharp) } .bar u { background: #B48EAD }
+.pain { font-variant-numeric: tabular-nums; text-align: right }
+.key { display: flex; gap: 16px; margin-top: 6px } .key span::before { content: ""; display: inline-block; width: 12px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--c) }
+#more { display: grid; gap: 4px } #value { position: absolute; right: 14px; top: 12px; font-size: 18px; font-weight: bold; font-variant-numeric: tabular-nums }
+@media (max-width: 900px) { body { display: block } #left { display: contents } .panel { margin-top: 12px } #stage { position: sticky; top: 0; z-index: 2; margin-top: 12px; background: var(--canvas); border-radius: 0 0 10px 10px } canvas { max-height: 40vh } }          /* narrow: the robot stays in view above the sliders */
+</style>
+<header><h1>Robots that feel pain</h1><label class="pick">Robot <select id="robots"></select></label><label class="pick">Policy <select id="walk"></select></label><label class="pick" id="toldbox"><input type="checkbox" id="told" checked> The robot is told its pain</label></header>
+<div id="left"><div id="stage"><canvas id="film" width="960" height="720" role="img" aria-label="The robot in simulation"></canvas><div id="note" hidden></div><div id="value"></div><div id="hint">Drag to turn the view, scroll to zoom, double-click to go back</div></div>
+<div class="panel" id="more"></div></div>
+<div id="side">
+  <div class="panel">
+    <div class="row"><h2>Joints</h2><div><button id="clear">Healthy</button><button id="knee">Hurt the left knee</button><button id="kick">Kick</button><button id="again">Restart</button></div></div>
+    <p class="key"><span style="--c: var(--dull)">dull pain</span><span style="--c: var(--sharp)">sharp pain</span></p>
+    <div id="joints"></div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id), make = (t, x = {}) => Object.assign(document.createElement(t), x);
+let joints = [], more = {}, mine = 0, todo = null, busy = false, about = null, wantTold = true, robot = -1;
+async function send(x) {                                // one message at a time, always with the newest values
+  if (todo?.fatigue && x.fatigue) x.fatigue = { ...todo.fatigue, ...x.fatigue };
+  todo = { ...todo, ...x }; mine = Date.now();
+  if (busy) return;
+  busy = true;
+  while (todo) { const m = todo; todo = null; try { await (await fetch("/", { method: "POST", body: JSON.stringify(m), signal: AbortSignal.timeout(3000) })).text(); } catch { } }
+  busy = false; mine = Date.now();
+}
+const mark = s => s.out.textContent = (+s.input.value).toFixed(s.input.step >= 1 ? 0 : 2), put = (s, v) => { if (+s.input.value !== v) { s.input.value = v; mark(s); } };
+const injury = () => joints.map(j => +j.input.value);
+function feels(w) { const f = +w === 0; $("told").disabled = !f; $("told").checked = f && wantTold; }        // the normal walk has no input for pain
+function slider(name, label, [min, max], step, on) {
+  const box = make("label", { className: "one" }), out = make("output"), input = make("input", { type: "range", min, max, step, value: 0, ariaLabel: label }), s = { box, out, input };
+  box.append(make("span", { textContent: name }), out, input); input.oninput = () => { mark(s); on(); }; mark(s); return s;
+}
+function show(s) {
+  joints.forEach((j, k) => {
+    j.tired.style.width = `${100 * s.fatigue[k]}%`; j.much.textContent = s.fatigue[k].toFixed(2);          // moves by itself
+    const part = s.pain[k] / Math.max(1e-6, s.dull[k] + s.sharp[k]);                                       // the two parts together are as long as the pain
+    j.dull.style.width = `${100 * s.dull[k] * part}%`; j.sharp.style.width = `${100 * s.sharp[k] * part}%`; j.text.textContent = s.pain[k].toFixed(2);
+  });
+  $("value").textContent = s.value;
+}
+$("walk").onchange = () => { feels(+$("walk").value); send({ walk: +$("walk").value }); }; $("told").onchange = () => { wantTold = $("told").checked; send({ told: wantTold }); };
+$("clear").onclick = () => { for (const j of joints) put(j, 0); send({ injury: injury(), fatigue: Object.fromEntries(joints.map((j, k) => [k, 0])) }); };
+$("knee").onclick = () => { joints.forEach((j, k) => put(j, k === knee ? about.range.injury[1] : 0)); send({ injury: injury() }); };
+$("again").onclick = () => send({ restart: true }); $("kick").onclick = () => send({ kick: true });
+const film = $("film"); let from = null, moved = [0, 0], zoom = 1, timer = 0;
+const later = () => { timer ||= setTimeout(() => { timer = 0; send({ turn: moved, zoom }); moved = [0, 0]; zoom = 1; }, 60); };
+film.onpointerdown = e => { from = [e.clientX, e.clientY]; film.setPointerCapture(e.pointerId); };
+film.onpointermove = e => { if (!from) return; moved = [moved[0] + e.clientX - from[0], moved[1] + e.clientY - from[1]]; from = [e.clientX, e.clientY]; later(); };
+film.onpointerup = film.onpointercancel = () => from = null;
+film.addEventListener("wheel", e => { e.preventDefault(); zoom *= Math.exp(e.deltaY * 0.001); later(); }, { passive: false });
+film.ondblclick = () => send({ home: true });
+let turn = 0, seen = 0;
+async function run(me) {                                // picture by picture
+  while (me === turn) {
+    if (document.hidden) { seen = Date.now(); await new Promise(f => setTimeout(f, 300)); continue; }      // nobody looks: the robot rests
+    try {
+      const r = await fetch("/frame", { signal: AbortSignal.timeout(6000) }); if (!r.ok) throw 0;
+      const x = await createImageBitmap(await r.blob()); if (me !== turn) return x.close();
+      film.getContext("2d").drawImage(x, 0, 0, 960, 720); x.close(); seen = Date.now();
+    } catch { await new Promise(f => setTimeout(f, 300)); }
+  }
+}
+setInterval(() => { if (Date.now() - seen > 7000) { seen = Date.now(); run(++turn); } }, 1000);          // stuck for any reason: start again
+async function tick() {
+  try {
+    const s = await (await fetch("/state", { signal: AbortSignal.timeout(2000) })).json();
+    if (s.pain) {
+      if (s.robot !== robot) { if (Date.now() - mine > 1200 && !busy) build(s.robot); }
+      else if (Date.now() - mine > 1200 && !busy) {          // changed in another window: follow it
+        joints.forEach((j, k) => put(j, s.injury[k])); put(more.tolerance, s.tolerance); put(more.speed, s.want); put(more.faster, s.faster); wantTold = s.told; $("walk").value = s.walk; feels(s.walk);
+      }
+      if (s.robot === robot) show(s);
+    }
+    $("note").textContent = s.loading ? "Loading the robot" : s.note || ""; $("note").hidden = !(s.loading || s.note);
+  } catch { $("note").textContent = "No connection to the simulation"; $("note").hidden = false; }
+  setTimeout(tick, 150);
+}
+let knee = 3;
+function build(r) {                                     // the sliders of one robot
+  const a = about, me = a.robots[robot = r]; joints = [];
+  $("robots").value = r;
+  $("walk").replaceChildren(...me.walks.map((n, i) => make("option", { value: i, textContent: n }))); feels(0);
+  const list = me.arm ? [] : [make("div", { className: "head", textContent: "Left" }), make("div", { className: "head", textContent: "Right" })];
+  $("kick").hidden = me.arm; more.speed.box.hidden = me.arm; $("knee").textContent = me.arm ? "Hurt the elbow" : "Hurt the left knee"; if (me.arm) knee = 3;
+  me.joints.forEach(([n, left, right]) => { if (n.endsWith("knee") && !n.startsWith("rear")) knee = left; (me.arm ? [[left, ""]] : [[left, "left"], [right, "right"]]).forEach(([i, side]) => {
+    const name = n[0].toUpperCase() + n.slice(1), box = make("div", { className: "joint" }), bar = make("div", { className: "bar" });
+    const s = slider("", `injury ${side} ${n}`, a.range.injury, 0.05, () => send({ injury: injury() })), rest = make("div", { className: "bar" });
+    s.tired = make("u"); s.much = make("span", { className: "pain", textContent: "0.00" }); rest.append(s.tired); s.dull = make("i"); s.sharp = make("b"); s.text = make("span", { className: "pain", textContent: "0.00" }); bar.append(s.dull, s.sharp);
+    box.append(make("b", { className: "name", textContent: name }), "injury", s.input, s.out, "fatigue", rest, s.much, "pain", bar, s.text); joints[i] = s; list.push(box);
+  }); });
+  $("joints").replaceChildren(...list);
+}
+(async () => {
+  const a = about = await (await fetch("/about")).json();
+  $("robots").replaceChildren(...a.robots.map((q, i) => make("option", { value: i, textContent: q.name })));
+  $("robots").onchange = () => { const i = +$("robots").value; build(i); send({ robot: i }); };
+  for (const [k, n] of [["tolerance", "Pain tolerance: 0 spares itself, 1 endures"], ["speed", "Ordered speed, m/s"], ["faster", "Fatigue: times faster than in reality"]]) {
+    more[k] = slider(n, n, a.range[k], k === "faster" ? 1 : 0.05, () => send({ [k]: +more[k].input.value })); $("more").append(more[k].box);
+  }
+  const now = await (await fetch("/state")).json(); build(now.robot ?? 0);
+  put(more.speed, 0.5); put(more.faster, a.faster); seen = Date.now(); run(turn); tick();
+})();
+</script></html>

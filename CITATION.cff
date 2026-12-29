@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use Pain Policy in your work, please cite it."
+type: software
+title: "Pain Policy: a common interface between failure models and robot policies"
+authors:
+  - family-names: Morozov
+    given-names: Andrey
+version: 1.0.0
+date-released: 2026-12-29
+license: BSD-3-Clause
+url: "https://github.com/fr0zd/pain-policy"
