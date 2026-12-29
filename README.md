@@ -2,9 +2,9 @@
 
 **A pain policy is any controller that gets a pain signal for every joint and changes how it moves to protect the joint that hurts, while it goes on with its task.**
 
-[![Joint by joint](docs/joint_by_joint.gif)](docs/videos/joint_by_joint.mp4)
+[![Joint by joint](docs/films/joint_by_joint.webp)](docs/videos/joint_by_joint.mp4)
 
-*Simulation. We hurt one joint after the other (red). The same policy takes load off the joint that hurts and walks on. The mark on each bar is the usual load. Click for the whole film with all six robots.*
+*Simulation. We hurt one joint after the other (red). The same policy takes load off the joint that hurts and goes on. The mark on each bar is the usual load. The six robots follow one after the other.*
 
 Robots fail in many ways: motors overheat, gears wear, cracks grow. A controller made for one of these failures does not know the others. Here every failure model speaks the same language, two numbers per joint, and one policy per robot listens. This also makes it possible to use several failure models together: their pain is combined, and the policy stays the same. One combination, damage with fatigue, is part of our tests.
 
@@ -47,14 +47,31 @@ Open http://localhost:8771, choose a robot and hurt a joint. No GPU needed.
 
 ## Films
 
-Simulation. The failures run much faster than in reality. Click a picture to watch.
+Simulation. The failures run much faster than in reality. A click on a film opens it in full size, with pause.
 
-| | |
-|---|---|
-| <a href="docs/videos/dull_and_sharp_pain.mp4"><img src="docs/videos/dull_and_sharp_pain.jpg" width="400" alt="Dull and sharp pain"></a> | **Dull and sharp pain** <br> The cooling of the left knee and ankle fails. The motors get hot, dull pain grows, and the G1 shifts its weight to the right leg. This leg gets tired, so dull pain spreads to it. Then the overloaded gear of the right knee cracks: sharp pain, and the robot takes load off this knee too. Three failure models run at the same time. |
-| <a href="docs/videos/pain_tolerance.mp4"><img src="docs/videos/pain_tolerance.jpg" width="400" alt="Pain tolerance"></a> | **Pain tolerance** <br> The Go1 has an injured rear leg and front knee. In a critical situation its pain tolerance is raised: it walks faster and puts more weight on the injured leg. Then three G1 with the same injury: with low tolerance the robot limps and gets 15 m far, with high tolerance it is faster, but the leg breaks after 8 m. |
-| <a href="docs/videos/one_interface.mp4"><img src="docs/videos/one_interface.jpg" width="400" alt="One interface, different failures"></a> | **One interface, different failures** <br> The knee of the Go1 fails in four ways: it overheats, wears, withstands less shock, or is suddenly weak. The policy is always the same, it only gets dull and sharp pain. The H2 and the Franka use the same interface. |
-| <a href="docs/videos/six_robots.mp4"><img src="docs/videos/six_robots.jpg" width="400" alt="Six robots, six failures"></a> | **Six robots, six failures** <br> All robots start healthy. After three seconds one joint of each robot fails, every time in a different way. All six take load off this joint and go on with their task. |
+### Dull and sharp pain
+
+The cooling of the left knee and ankle fails. The motors get hot, dull pain grows, and the G1 shifts its weight to the right leg. This leg gets tired, so dull pain spreads to it. Then the overloaded gear of the right knee cracks: sharp pain, and the robot takes load off this knee too. Three failure models run at the same time.
+
+[![Dull and sharp pain](docs/films/dull_and_sharp_pain.webp)](docs/videos/dull_and_sharp_pain.mp4)
+
+### Pain tolerance
+
+The Go1 has an injured rear leg and front knee. In a critical situation its pain tolerance is raised: it walks faster and puts more weight on the injured leg. Then three G1 with the same injury: with low tolerance the robot limps and gets 15 m far, with high tolerance it is faster, but the leg breaks after 8 m.
+
+[![Pain tolerance](docs/films/pain_tolerance.webp)](docs/videos/pain_tolerance.mp4)
+
+### One interface, different failures
+
+The knee of the Go1 fails in four ways: it overheats, wears, withstands less shock, or is suddenly weak. The policy is always the same, it only gets dull and sharp pain. The H2 and the Franka use the same interface.
+
+[![One interface, different failures](docs/films/one_interface.webp)](docs/videos/one_interface.mp4)
+
+### Six robots, six failures
+
+All robots start healthy. After three seconds one joint of each robot fails, every time in a different way. All six take load off this joint and go on with their task.
+
+[![Six robots, six failures](docs/films/six_robots.webp)](docs/videos/six_robots.mp4)
 
 ## Add your own failure model
 
