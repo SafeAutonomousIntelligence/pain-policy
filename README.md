@@ -32,7 +32,7 @@ Distance until the first joint fails, in metres, mean of eight failure models. S
 
 The *normal policy* does its task and knows nothing about loads. *Always gentle* goes easy on all joints, all the time, and is not told what hurts. The *pain policy* gets the two signals. All three get the same cases. The arms count the distance between the places that the hand has reached.
 
-Every failure model, mission success, time to failure and tracking error: [results/TABLES.md](results/TABLES.md). Every single run: [results/raw](results/raw).
+Every failure model, mission success, time to failure and tracking error: [results/TABLES.md](results/TABLES.md). Every single run: [results/raw](results/raw). The same pain policies with the pain signal switched off: [results/signal_off](results/signal_off).
 
 ## Try it
 
