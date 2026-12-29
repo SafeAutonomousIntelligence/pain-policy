@@ -6,7 +6,7 @@
 
 *Simulation. We hurt one joint after the other (red). The same policy takes load off the joint that hurts and walks on. The mark on each bar is the usual load. Click for the whole film with all six robots.*
 
-Robots fail in many ways: motors overheat, gears wear, cracks grow. A controller made for one of these failures does not know the others. Here every failure model speaks the same language, two numbers per joint, and one policy per robot listens.
+Robots fail in many ways: motors overheat, gears wear, cracks grow. A controller made for one of these failures does not know the others. Here every failure model speaks the same language, two numbers per joint, and one policy per robot listens. This also makes it possible to use several failure models together: their pain is combined, and the policy stays the same. One combination, damage with fatigue, is part of our tests.
 
 ![Failure model, pain, policy](docs/overview.png)
 
