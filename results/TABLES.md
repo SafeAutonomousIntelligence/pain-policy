@@ -4,7 +4,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 ## All robots: distance to first failure, m, mean of the eight failure models
 
-| Robot | Method | Normal | Always gentle | Pain |
+| Robot | Method | Normal policy | Always gentle | Pain policy |
 |---|---|---|---|---|
 | Unitree G1 | reinforcement learning | 16 | 57 | **98** |
 | Unitree H2 | reinforcement learning | 18 | 46 | **80** |
@@ -20,7 +20,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Distance to first failure, m**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 7.2 | 41.7 | 78.3 | +36.6 (+18.2 to +56.5) | clear |
 | Temporary fatigue | 14.8 | 69.3 | 83.0 | +13.6 (-5.9 to +33.0) |  |
@@ -34,7 +34,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Mission success over 80 s, 0 to 1**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 0.00 | 0.33 | 0.72 | +0.39 (+0.15 to +0.62) | clear |
 | Temporary fatigue | 0.08 | 0.79 | 0.93 | +0.14 (-0.04 to +0.31) |  |
@@ -48,7 +48,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Time to first failure, s**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 16 | 88 | 171 | +83 (+46 to +125) | clear |
 | Temporary fatigue | 33 | 145 | 190 | +45 (+7 to +82) | clear |
@@ -62,7 +62,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Tracking error, m/s**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 0.020 | 0.047 | 0.055 | +0.009 (-0.002 to +0.023) |  |
 | Temporary fatigue | 0.022 | 0.045 | 0.066 | +0.022 (+0.008 to +0.038) | clear |
@@ -78,9 +78,9 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 | | Weak joint fails | Another joint fails | Falls | Still working at the end |
 |---|---|---|---|---|
-| Normal | 0.86 | 0.01 | 0.06 | 0.06 |
+| Normal policy | 0.86 | 0.01 | 0.06 | 0.06 |
 | Always gentle | 0.69 | 0.11 | 0.02 | 0.18 |
-| Pain | 0.37 | 0.22 | 0.01 | 0.40 |
+| Pain policy | 0.37 | 0.22 | 0.01 | 0.40 |
 
 ## Unitree H2, reinforcement learning
 
@@ -89,7 +89,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Distance to first failure, m**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 6.3 | 33.8 | 71.3 | +37.6 (+19.8 to +56.8) | clear |
 | Temporary fatigue | 9.1 | 73.2 | 86.1 | +12.9 (-6.3 to +30.4) |  |
@@ -103,7 +103,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Mission success over 80 s, 0 to 1**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 0.00 | 0.29 | 0.61 | +0.32 (+0.12 to +0.51) | clear |
 | Temporary fatigue | 0.00 | 0.62 | 0.89 | +0.26 (+0.10 to +0.44) | clear |
@@ -117,7 +117,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Time to first failure, s**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 13 | 67 | 153 | +86 (+48 to +127) | clear |
 | Temporary fatigue | 18 | 138 | 199 | +61 (+9 to +115) | clear |
@@ -131,7 +131,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Tracking error, m/s**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 0.014 | 0.037 | 0.079 | +0.042 (+0.028 to +0.056) | clear |
 | Temporary fatigue | 0.014 | 0.037 | 0.094 | +0.058 (+0.028 to +0.100) | clear |
@@ -147,9 +147,9 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 | | Weak joint fails | Another joint fails | Falls | Still working at the end |
 |---|---|---|---|---|
-| Normal | 0.77 | 0.11 | 0.06 | 0.06 |
+| Normal policy | 0.77 | 0.11 | 0.06 | 0.06 |
 | Always gentle | 0.69 | 0.15 | 0.10 | 0.06 |
-| Pain | 0.28 | 0.38 | 0.08 | 0.27 |
+| Pain policy | 0.28 | 0.38 | 0.08 | 0.27 |
 
 ## Unitree Go1, reinforcement learning
 
@@ -158,7 +158,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Distance to first failure, m**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 7.7 | 69.8 | 94.2 | +24.5 (+6.4 to +43.1) | clear |
 | Temporary fatigue | 20.3 | 155.4 | 147.3 | -8.1 (-20.8 to +3.9) |  |
@@ -172,7 +172,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Mission success over 80 s, 0 to 1**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 0.00 | 0.62 | 0.86 | +0.24 (+0.04 to +0.46) | clear |
 | Temporary fatigue | 0.17 | 1.00 | 1.00 | +0.00 (+0.00 to +0.00) |  |
@@ -186,7 +186,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Time to first failure, s**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 16 | 140 | 186 | +46 (+10 to +82) | clear |
 | Temporary fatigue | 42 | 299 | 283 | -16 (-40 to +6) |  |
@@ -200,7 +200,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Tracking error, m/s**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 0.014 | 0.017 | 0.035 | +0.018 (+0.007 to +0.033) | clear |
 | Temporary fatigue | 0.014 | 0.017 | 0.030 | +0.013 (+0.005 to +0.026) | clear |
@@ -216,9 +216,9 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 | | Weak joint fails | Another joint fails | Falls | Still working at the end |
 |---|---|---|---|---|
-| Normal | 0.82 | 0.05 | 0.00 | 0.12 |
+| Normal policy | 0.82 | 0.05 | 0.00 | 0.12 |
 | Always gentle | 0.54 | 0.10 | 0.01 | 0.35 |
-| Pain | 0.32 | 0.24 | 0.00 | 0.44 |
+| Pain policy | 0.32 | 0.24 | 0.00 | 0.44 |
 
 ## ANYmal C, reinforcement learning
 
@@ -227,7 +227,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Distance to first failure, m**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 11.1 | 130.4 | 167.6 | +37.2 (+22.4 to +54.7) | clear |
 | Temporary fatigue | 23.9 | 164.8 | 168.8 | +4.0 (+0.1 to +9.5) | clear |
@@ -241,7 +241,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Mission success over 80 s, 0 to 1**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 0.04 | 0.96 | 1.00 | +0.04 (+0.00 to +0.12) |  |
 | Temporary fatigue | 0.25 | 1.00 | 1.00 | +0.00 (+0.00 to +0.00) |  |
@@ -255,7 +255,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Time to first failure, s**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 24 | 260 | 312 | +52 (+26 to +83) | clear |
 | Temporary fatigue | 50 | 320 | 320 | +0 (+0 to +0) |  |
@@ -269,7 +269,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Tracking error, m/s**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 0.023 | 0.019 | 0.032 | +0.013 (+0.004 to +0.024) | clear |
 | Temporary fatigue | 0.023 | 0.019 | 0.022 | +0.003 (-0.004 to +0.015) |  |
@@ -285,9 +285,9 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 | | Weak joint fails | Another joint fails | Falls | Still working at the end |
 |---|---|---|---|---|
-| Normal | 0.81 | 0.07 | 0.02 | 0.11 |
+| Normal policy | 0.81 | 0.07 | 0.02 | 0.11 |
 | Always gentle | 0.52 | 0.04 | 0.00 | 0.44 |
-| Pain | 0.20 | 0.12 | 0.00 | 0.69 |
+| Pain policy | 0.20 | 0.12 | 0.00 | 0.69 |
 
 ## Franka Panda, imitation learning
 
@@ -296,7 +296,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Distance to first failure, m**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 1.6 | 3.2 | 9.8 | +6.6 (+3.4 to +10.2) | clear |
 | Temporary fatigue | 4.7 | 8.4 | 16.5 | +8.2 (+5.7 to +10.8) | clear |
@@ -310,7 +310,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Mission success over 80 s, 0 to 1**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 0.00 | 0.00 | 0.44 | +0.44 (+0.25 to +0.65) | clear |
 | Temporary fatigue | 0.08 | 0.62 | 0.86 | +0.24 (+0.07 to +0.42) | clear |
@@ -324,7 +324,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Time to first failure, s**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 17 | 33 | 105 | +73 (+39 to +112) | clear |
 | Temporary fatigue | 47 | 86 | 172 | +86 (+62 to +111) | clear |
@@ -338,7 +338,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Tracking error, mm from the place**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 0.3 | 0.3 | 12.7 | +12.4 (+5.5 to +23.3) | clear |
 | Temporary fatigue | 0.2 | 0.3 | 6.5 | +6.2 (+3.7 to +10.2) | clear |
@@ -354,9 +354,9 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 | | Weak joint fails | Another joint fails | Touches the table or itself | Still working at the end |
 |---|---|---|---|---|
-| Normal | 0.86 | 0.02 | 0.08 | 0.04 |
+| Normal policy | 0.86 | 0.02 | 0.08 | 0.04 |
 | Always gentle | 0.77 | 0.11 | 0.08 | 0.05 |
-| Pain | 0.58 | 0.11 | 0.10 | 0.21 |
+| Pain policy | 0.58 | 0.11 | 0.10 | 0.21 |
 
 ## KUKA iiwa 14, optimization-based control
 
@@ -365,7 +365,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Distance to first failure, m**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 1.5 | 8.8 | 14.2 | +5.4 (+2.3 to +8.9) | clear |
 | Temporary fatigue | 3.3 | 14.2 | 20.6 | +6.5 (+4.5 to +8.4) | clear |
@@ -379,7 +379,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Mission success over 80 s, 0 to 1**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 0.00 | 0.25 | 0.54 | +0.29 (+0.12 to +0.50) | clear |
 | Temporary fatigue | 0.04 | 0.67 | 0.83 | +0.17 (+0.04 to +0.33) | clear |
@@ -393,7 +393,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Time to first failure, s**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 16 | 89 | 145 | +56 (+25 to +92) | clear |
 | Temporary fatigue | 36 | 145 | 208 | +63 (+43 to +83) | clear |
@@ -407,7 +407,7 @@ Simulation only. Made by `python tables.py` from the stored runs in `results/raw
 
 **Tracking error, mm from the place**
 
-| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |
+| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |
 |---|---|---|---|---|---|
 | Fixed damage | 2.3 | 0.6 | 0.6 | +0.1 (-0.1 to +0.3) |  |
 | Temporary fatigue | 3.0 | 0.6 | 0.6 | +0.0 (-0.0 to +0.1) |  |
@@ -425,6 +425,6 @@ The same search without the pain signal gets 10.4 m: it already avoids high load
 
 | | Weak joint fails | Another joint fails | Touches the table or itself | Still working at the end |
 |---|---|---|---|---|
-| Normal | 0.84 | 0.04 | 0.05 | 0.07 |
+| Normal policy | 0.84 | 0.04 | 0.05 | 0.07 |
 | Always gentle | 0.67 | 0.11 | 0.07 | 0.15 |
-| Pain | 0.45 | 0.11 | 0.13 | 0.31 |
+| Pain policy | 0.45 | 0.11 | 0.13 | 0.31 |

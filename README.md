@@ -20,7 +20,7 @@ Robots fail in many ways: motors overheat, gears wear, cracks grow. A controller
 
 Distance until the first joint fails, in metres, mean of eight failure models. Simulation.
 
-| Robot | Method | Normal | Always gentle | Pain |
+| Robot | Method | Normal policy | Always gentle | Pain policy |
 |---|---|---|---|---|
 | Unitree G1 | reinforcement learning | 16 | 57 | **98** |
 | Unitree H2 | reinforcement learning | 18 | 46 | **80** |
@@ -29,7 +29,7 @@ Distance until the first joint fails, in metres, mean of eight failure models. S
 | Franka Panda | imitation learning | 3.4 | 4.8 | **12.1** |
 | KUKA iiwa 14 | optimization-based control | 3.5 | 10.8 | **16.1** |
 
-*Normal* does its task and knows nothing about loads. *Always gentle* goes easy on all joints, all the time, and is not told what hurts. *Pain* gets the two signals. All three get the same cases. The arms count the distance between the places that the hand has reached.
+The *normal policy* does its task and knows nothing about loads. *Always gentle* goes easy on all joints, all the time, and is not told what hurts. The *pain policy* gets the two signals. All three get the same cases. The arms count the distance between the places that the hand has reached.
 
 Every failure model, mission success, time to failure and tracking error: [results/TABLES.md](results/TABLES.md). Every single run: [results/raw](results/raw).
 

@@ -51,7 +51,7 @@ def tables(folder):
             n = 0 if "Time" in title else 1 if "Distance" in title else 2
             unit, k1 = (", mm from the place", 1000) if title.startswith("Tracking") and robot in ("franka", "kuka_iiwa14") else (", m/s", 1) if title.startswith("Tracking") else ("", 1)
             n = 1 if k1 == 1000 else 3 if unit else n
-            out.append(f"\n**{title}{unit}**\n\n| Failure model | Normal | Always gentle | Pain | Pain - gentle (95 % interval) | |\n|---|---|---|---|---|---|")
+            out.append(f"\n**{title}{unit}**\n\n| Failure model | Normal policy | Always gentle | Pain policy | Pain - gentle (95 % interval) | |\n|---|---|---|---|---|---|")
             for j, k in enumerate(NAMES):
                 with np.errstate(all="ignore"):
                     d = np.array([np.nanmean(p[j][t[q]][:, c[q]]) - np.nanmean(b[j, 0, c[q]]) for q in range(4000)]) * k1
@@ -70,12 +70,12 @@ def tables(folder):
         if robot == "kuka_iiwa14" and all(("untold", k, i) in R for k in NAMES for i in range(24)):
             out.append(f"\nThe same search without the pain signal gets {np.mean([x['metres'] for (q, _, _), x in R.items() if q == 'untold']):.1f} m: it already avoids high loads, because it has a price for them.")
         out.append("\n**How the runs end, share of the runs**\n\n| | Weak joint fails | Another joint fails | " + ("Touches the table or itself" if robot in ("franka", "kuka_iiwa14") else "Falls") + " | Still working at the end |\n|---|---|---|---|---|")
-        for label, q in (("Normal", ["normal"]), ("Always gentle", ["gentle"]), ("Pain", P)):
+        for label, q in (("Normal policy", ["normal"]), ("Always gentle", ["gentle"]), ("Pain policy", P)):
             X = [x for (p, _, _), x in R.items() if p in q]
             e = [2 if x["fell"] else 3 if x["broke"] is None else int(x["broke"] != x["joint"]) for x in X]
             out.append(f"| {label} | " + " | ".join(f"{e.count(z) / len(e):.2f}" for z in range(4)) + " |")
     head = ["# Results", "", "Simulation only. Made by `python tables.py` from the stored runs in `results/raw`. How the test works: `evaluate.py`.", "",
-            "## All robots: distance to first failure, m, mean of the eight failure models", "", "| Robot | Method | Normal | Always gentle | Pain |", "|---|---|---|---|---|", *main]
+            "## All robots: distance to first failure, m, mean of the eight failure models", "", "| Robot | Method | Normal policy | Always gentle | Pain policy |", "|---|---|---|---|---|", *main]
     return "\n".join(head), "\n".join(out) + "\n"
 
 
