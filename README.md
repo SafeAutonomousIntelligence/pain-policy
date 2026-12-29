@@ -2,7 +2,7 @@
 
 **A pain policy is any controller that gets a pain signal for every joint and changes how it moves to protect the joint that hurts, while it goes on with its task.**
 
-https://github.com/user-attachments/assets/444d8d69-b919-4870-a169-7343b8001a43
+https://github.com/user-attachments/assets/f0e76288-9d7a-425e-8c34-4f687671c277
 
 *Simulation. We hurt one joint after the other (red). The same policy takes load off the joint that hurts and goes on. The mark on each bar is the usual load. The six robots follow one after the other.*
 
@@ -53,25 +53,25 @@ Simulation. The failures run much faster than in reality. The files are also in 
 
 The cooling of the left knee and ankle fails. The motors get hot, dull pain grows, and the G1 shifts its weight to the right leg. This leg gets tired, so dull pain spreads to it. Then the overloaded gear of the right knee cracks: sharp pain, and the robot takes load off this knee too. Three failure models run at the same time.
 
-https://github.com/user-attachments/assets/fb556265-e686-45e1-afc1-69312a578344
+https://github.com/user-attachments/assets/915dec6f-6047-4d02-b6ed-24af07ff2268
 
 ### Pain tolerance
 
 The Go1 has an injured rear leg and front knee. In a critical situation its pain tolerance is raised: it walks faster and puts more weight on the injured leg. Then three G1 with the same injury: with low tolerance the robot limps and gets 15 m far, with high tolerance it is faster, but the leg breaks after 8 m.
 
-https://github.com/user-attachments/assets/737fcb81-d887-4506-aa1c-cdee7b4dafc6
+https://github.com/user-attachments/assets/0320bd54-4664-4277-b481-bae1ba2bdb3e
 
 ### One interface, different failures
 
 The knee of the Go1 fails in four ways: it overheats, wears, withstands less shock, or is suddenly weak. The policy is always the same, it only gets dull and sharp pain. The H2 and the Franka use the same interface.
 
-https://github.com/user-attachments/assets/a122354b-a6f6-4f22-9886-32baaa35452e
+https://github.com/user-attachments/assets/0ee0d825-8c4c-4941-990f-f8a863bb5c84
 
 ### Six robots, six failures
 
 All robots start healthy. After three seconds one joint of each robot fails, every time in a different way. All six take load off this joint and go on with their task.
 
-https://github.com/user-attachments/assets/dd6a2469-4914-4966-992a-cda8b27659ce
+https://github.com/user-attachments/assets/e00410eb-73f7-4eb6-854b-5559d788de58
 
 ## Add your own failure model
 
