@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use Pain Policy in your work, please cite it."
+message: "If you use Pain Policy in your work, please cite the paper."
 type: software
 title: "Pain Policy: a common interface between failure models and robot policies"
 authors:
@@ -9,3 +9,12 @@ version: 1.0.0
 date-released: 2026-12-29
 license: BSD-3-Clause
 url: "https://github.com/SafeAutonomousIntelligence/pain-policy"
+preferred-citation:
+  type: article
+  title: "Pain as a Common Interface Between Failure Models and Robot Policies"
+  authors:
+    - family-names: Morozov
+      given-names: Andrey
+  year: 2026
+  journal: "arXiv preprint arXiv:2612.47391"
+  url: "https://arxiv.org/abs/2612.47391"

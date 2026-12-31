@@ -2,6 +2,8 @@
 
 **A pain policy is any controller that gets a pain signal for every joint and changes how it moves to protect the joint that hurts, while it goes on with its task.**
 
+Paper: [Pain as a Common Interface Between Failure Models and Robot Policies](https://arxiv.org/abs/2612.47391) (arXiv:2612.47391)
+
 https://github.com/user-attachments/assets/f0e76288-9d7a-425e-8c34-4f687671c277
 
 *Simulation. We hurt one joint after the other (red). The same policy takes load off the joint that hurts and goes on. The mark on each bar is the usual load. The six robots follow one after the other.*
@@ -112,19 +114,19 @@ Robots: `g1`, `h2`, `go1`, `anymal_c`, `franka`, `kuka_iiwa14`.
 
 ## Citation
 
-You are free to use, change and share this work. If it helps you, please cite it:
+You are free to use, change and share this work. If it helps you, please cite the paper:
 
 ```bibtex
-@software{morozov2026painpolicy,
-  author  = {Morozov, Andrey},
-  title   = {Pain Policy: a common interface between failure models and robot policies},
-  year    = {2026},
-  version = {1.0.0},
-  url     = {https://github.com/SafeAutonomousIntelligence/pain-policy}
+@misc{morozov2026pain,
+  author        = {Morozov, Andrey},
+  title         = {Pain as a Common Interface Between Failure Models and Robot Policies},
+  year          = {2026},
+  eprint        = {2612.47391},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.47391}
 }
 ```
-
-A paper is in preparation.
 
 ## Licence
 
