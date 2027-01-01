@@ -107,7 +107,7 @@ Robots: `g1`, `h2`, `go1`, `anymal_c`, `franka`, `kuka_iiwa14`.
 
 ## Limits
 
-- **Simulation only.** Nothing here was tested on a real robot yet. Tests on real robots are in progress.
+- **Simulation only.** Nothing here was tested on a real robot yet. Tests on real robots are next.
 - The forms of the failure models follow the literature. The strength of the damage is drawn from ranges that we chose, and time runs faster than in reality.
 - Pain has a price. The walking robots keep their speed less exactly than the always gentle ones, and the KUKA touches the table or itself in 0.13 of the runs instead of 0.07.
 - Tested with Python 3.11 on a Mac. Other computers round differently, so single runs can differ from the stored ones. Tests on other systems are in progress.
